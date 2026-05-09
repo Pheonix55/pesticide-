@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Overflow Inspector",
+  "version": "2.0",
+  "description": "Visualize element boundaries and detect overflow culprits",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    },
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

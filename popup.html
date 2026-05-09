@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 250px;
+      font-family: 'Courier New', monospace;
+      background: #0d0d0d;
+      color: #e0e0e0;
+      padding: 14px;
+    }
+
+    h1 {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #1e1e1e;
+      padding-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-label {
+      font-size: 9px;
+      color: #444;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin: 12px 0 6px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .toggle-label {
+      font-size: 11px;
+      color: #888;
+    }
+
+    .switch {
+      position: relative;
+      width: 34px;
+      height: 18px;
+    }
+
+    .switch input {
+      display: none;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #222;
+      border-radius: 18px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .slider::before {
+      content: '';
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      left: 3px;
+      top: 3px;
+      background: #444;
+      border-radius: 50%;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    input:checked+.slider {
+      background: #1a3a1a;
+    }
+
+    input:checked+.slider::before {
+      transform: translateX(16px);
+      background: #4caf50;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      margin: 10px 0;
+    }
+
+    .legend {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 10px;
+      color: #555;
+    }
+
+    .swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 7px 8px;
+      background: #141414;
+      border: 1px solid #222;
+      color: #777;
+      font-family: 'Courier New', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      border-radius: 3px;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+      margin-bottom: 5px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      background: #1e1e1e;
+      color: #ccc;
+      border-color: #333;
+    }
+
+    .btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    .btn.danger:hover {
+      background: #1e0a0a;
+      color: #f44336;
+      border-color: #3a1010;
+    }
+
+    .btn.accent {
+      border-color: #2a2a2a;
+      color: #ce93d8;
+    }
+
+    .btn.accent:hover {
+      background: #1a0f1e;
+      border-color: #4a2a5a;
+      color: #e1b5f0;
+    }
+
+    .breakpoints {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 4px;
+      margin-bottom: 5px;
+    }
+
+    .bp-btn {
+      padding: 5px 4px;
+      background: #141414;
+      border: 1px solid #222;
+      color: #666;
+      font-family: 'Courier New', monospace;
+      font-size: 9px;
+      cursor: pointer;
+      border-radius: 3px;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+
+    .bp-btn:hover {
+      background: #1e1e1e;
+      color: #aaa;
+      border-color: #333;
+    }
+
+    .bp-btn.active {
+      background: #0f1e2a;
+      color: #4fc3f7;
+      border-color: #1a4a6a;
+    }
+
+    #status {
+      font-size: 10px;
+      color: #444;
+      text-align: center;
+      margin-top: 8px;
+      min-height: 14px;
+      line-height: 1.4;
+    }
+
+    #status .hi {
+      color: #ff5252;
+      font-weight: bold;
+    }
+
+    #status .ok {
+      color: #4caf50;
+    }
+
+    #status .idx {
+      color: #ffb74d;
+    }
+
+    .shortcut {
+      font-size: 9px;
+      color: #333;
+      text-align: center;
+      margin-top: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .shortcut kbd {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 2px;
+      padding: 1px 4px;
+      font-family: inherit;
+      color: #555;
+      font-size: 9px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>⬜ Overflow Inspector</h1>
+
+  <div class="section-label">Visualize</div>
+
+  <div class="toggle-row">
+    <span class="toggle-label">Show All Borders</span>
+    <label class="switch">
+      <input type="checkbox" id="toggle-borders" />
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="toggle-row">
+    <span class="toggle-label">Highlight Overflow</span>
+    <label class="switch">
+      <input type="checkbox" id="toggle-overflow" />
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <hr />
+
+  <div class="section-label">Legend</div>
+  <div class="legend">
+    <div class="legend-item">
+      <div class="swatch" style="background:#4fc3f7"></div> Block elements
+    </div>
+    <div class="legend-item">
+      <div class="swatch" style="background:#a5d6a7"></div> Inline / text
+    </div>
+    <div class="legend-item">
+      <div class="swatch" style="background:#ffb74d"></div> Flex / grid
+    </div>
+    <div class="legend-item">
+      <div class="swatch" style="background:#ff5252"></div> Overflowing
+    </div>
+    <div class="legend-item">
+      <div class="swatch" style="background:#ce93d8"></div> Pinned / inspecting
+    </div>
+  </div>
+
+  <hr />
+
+  <div class="section-label">Overflow Tools</div>
+  <button class="btn" id="scan-btn">⚡ Scan for Overflow</button>
+  <button class="btn" id="next-btn" disabled>→ Jump to Next</button>
+  <button class="btn accent" id="export-btn" disabled>↓ Export Report (JSON)</button>
+
+  <hr />
+
+  <div class="section-label">Responsive Breakpoints</div>
+  <div class="breakpoints">
+    <button class="bp-btn" data-w="375">375<br><span style="color:#333">mobile</span></button>
+    <button class="bp-btn" data-w="768">768<br><span style="color:#333">tablet</span></button>
+    <button class="bp-btn" data-w="1280">1280<br><span style="color:#333">desktop</span></button>
+    <button class="bp-btn" data-w="1440">1440<br><span style="color:#333">wide</span></button>
+    <button class="bp-btn" data-w="390">390<br><span style="color:#333">iPhone</span></button>
+    <button class="bp-btn" data-w="0">full<br><span style="color:#333">reset</span></button>
+  </div>
+
+  <hr />
+
+  <button class="btn danger" id="clear-btn">✕ Clear All</button>
+
+  <div id="status"></div>
+
+  <div class="shortcut">
+    Toggle borders: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd>
+    &nbsp;·&nbsp; Close panel: <kbd>Esc</kbd>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
